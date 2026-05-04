@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Termify Glossary</title>
+    <style>
+        :root {
+            --primary: #00d4ff;
+            --secondary: #7b2cbf;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            min-height: 100vh;
+            color: #e4e4e4;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary);
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #aaa;
+            margin-bottom: 10px;
+        }
+
+        .developer {
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-num {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .search {
+            width: 100%;
+            max-width: 400px;
+            padding: 12px 20px;
+            border-radius: 25px;
+            border: none;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            outline: none;
+        }
+
+        .search::placeholder {
+            color: #888;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        th {
+            background: rgba(0, 212, 255, 0.2);
+            padding: 15px;
+            text-align: center;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        tr {
+            transition: background 0.3s;
+        }
+
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .source {
+            color: var(--primary);
+            font-size: 1.1rem;
+            font-weight: 500;
+            align-items: center;
+            text-align: center;
+            gap: 10px;
+        }
+
+        .term-img {
+            width: 35px;
+            height: 35px;
+            border-radius: 6px;
+            object-fit: cover;
+        }
+
+        .target {
+            color: #e4e4e4;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            background: rgba(123, 44, 191, 0.3);
+            color: #d4a5ff;
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .modal-img-container {
+            width: 100%;
+            max-height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            overflow: hidden;
+            min-height: 100px;
+        }
+
+        .modal-img {
+            max-width: 100%;
+            max-height: 250px;
+            object-fit: contain;
+        }
+
+        .modal-source {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .modal-arrow {
+            font-size: 1.2rem;
+            color: #666;
+            margin: 10px 0;
+        }
+
+        .modal-target {
+            font-size: 1.5rem;
+            color: #e4e4e4;
+            margin-bottom: 15px;
+        }
+
+        .modal-cat {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+            background: rgba(123, 44, 191, 0.3);
+            color: #d4a5ff;
+        }
+
+        .modal-close {
+            margin-top: 20px;
+            padding: 10px 25px;
+            border-radius: 20px;
+            border: none;
+            background: rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            cursor: pointer;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .no-img {
+            color: #666;
+            font-size: 3rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+
+            th,
+            td {
+                padding: 10px 8px;
+            }
+
+            .source {
+                font-size: 1rem;
+            }
+
+            .modal-source {
+                font-size: 1.5rem;
+            }
+
+            .modal-target {
+                font-size: 1.2rem;
+            }
+        }
+
+        .additional {
+            max-width: 300px;
+            overflow-wrap: break-word;
+        }
+
+        a {
+            color: grey;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+
+            <h1>Termify Glossary</h1>
+
+
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-num">11</div>
+                    <div class="stat-label">Terms 術語</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-num">6</div>
+                    <div class="stat-label">Categories 類別</div>
+                </div>
+            </div>
+            <input type="text" class="search" id="search" placeholder="🔍 Search... 搜尋...">
+        </header>
+        <table>
+            <thead>
+                <tr>
+                    <th>English Term</th>
+                    <th>Original Chinese & Pinyin</th>
+                    <th>Category</th>
+                    <th>In-game Description</th>
+                    <th>Source Meaning</th>
+                    <th>Notes</th>
+                </tr>
+            </thead>
+
+            <tbody id="tbody">
+
+            </tbody>
+        </table>
+        <footer>Generated by Termify | 2026/5/4</footer>
+    </div>
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <div class="modal-img-container"><img id="modalImg" class="modal-img" src="">
+                <div id="noImg" class="no-img">🖼️</div>
+            </div>
+            <div class="modal-source" id="modalSource"></div>
+            <div class="modal-arrow">⬇️</div>
+            <div class="modal-target" id="modalTarget"></div>
+            <div class="modal-cat" id="modalCat"></div>
+            <button class="modal-close" onclick="closeModal()">Close 關閉</button>
+        </div>
+    </div>
+    <script>
+        var terms = [
+            {
+                "English Term": "Meridian Touch",
+                "Original Chinese & Pinyin": "点穴 diǎnxué",
+                "Category": "Skill / Mystic Art",
+                "In-game Description": "Allows targeting specific acupoints, with different effects in combat and non-combat states.",
+                "Source Meaning": "The touch of death (or death-point striking) is any martial arts technique reputed to kill using seemingly less than lethal force targeted at specific areas of the body. <br>More details can be found at <a href='https://en.wikipedia.org/wiki/Touch_of_Death.' target='_blank'>https://en.wikipedia.org/wiki/Touch_of_Death.</a>",
+                "Notes": "Also referred to as Touch of Death in the game."
+            },
+            {
+                "English Term": "Oddity",
+                "Original Chinese & Pinyin": "蹊跷 qīqiao",
+                "Category": "Item",
+                "In-game Description": "Heaven and earth have their laws, which manifest as melodies; melodies are the transformation of the Dao, and the grand path of the universe is like introspection within the human body. In the martial world, each region contains its own melody, usually divided among several unique items in that area, which are called Oddities.",
+                "Source Meaning": "Odd; queer; strange; fishy. Sometimes also used as a noun (things that are odd, queer, etc.)",
+                "Notes": "Also referred to less frequently as Peculiarity in the game."
+            },
+
+            {
+                "English Term": "Wanderer",
+                "Original Chinese & Pinyin": "游侠 yóuxiá",
+                "Category": "Character Name / Title",
+                "In-game Description": "N/A",
+                "Source Meaning": "Yóu (游) literally means to wander, travel or move around, and xiá (侠) means someone with power who helps others in need. The term refers to the way these solitary men travelled the land, using physical force or political influence to right the wrongs done to the common people by the powers that be, often judged by their personal codes of chivalry. <br>More details  can be found at <a href='https://en.wikipedia.org/wiki/Youxia.' target='_blank'>https://en.wikipedia.org/wiki/Youxia.</a>",
+                "Notes": "N/A"
+            },
+            {
+                "English Term": "Young Master",
+                "Original Chinese & Pinyin": "少东家 shàodōngjia",
+                "Category": "Character Name / Title",
+                "In-game Description": "N/A",
+                "Source Meaning": "Term of address used by an employee for his employer's son, or by a tenant-peasant for his landlord's son; young master. In olden times, dōngjia (东家) referred to someone who employed or rented land to one's employer, commonly used by laborers and tenants to address their employers. <br>Its origins can be traced back to ancient etiquette, where the east symbolized a position of honor, with the host residing in the east and guests in the west. Therefore, dōng (东) became a synonym for the host, giving rise to expressions such as  dōngdàozhǔ (东道主), the host,  and zuòdōng (做东), to host.",
+                "Notes": "N/A"
+            },
+            {
+                "English Term": "Yanyun",
+                "Original Chinese & Pinyin": "燕云 yānyún",
+                "Category": "Location / Region",
+                "In-game Description": "N/A",
+                "Source Meaning": "This refers to the sixteen prefectures ceded to the Khitan by Shi Jingtang after his rebellion against the Tang Dynasty and the establishment of the Later Jin Dynasty. These prefectures were not fully recovered until the Ming Dynasty. <br>This region held significant political, military, and economic strategic importance for the Central Plains dynasties. It encompassed present-day Beijing and Tianjin, as well as northern Shanxi and Hebei provinces.",
+                "Notes": "Also seen in Where Winds Meet's official Chineses name, 燕云十六声."
+            },
+            {
+                "English Term": "Blissful Retreat",
+                "Original Chinese & Pinyin": "不羡仙 búxiànxiān",
+                "Category": "Location / Region",
+                "In-game Description": "N/A",
+                "Source Meaning": "The phrase comes from cháng'ān gǔyì (《长安古意》) by Lu Zhaolin (卢照邻), a poet of the Tang Dynasty. The original line is 得成比目何辞死，愿作鸳鸯不羡仙. It means that one admires the life of growing old together like mandarin ducks and being with them for life, which is better than being an immortal in heaven.",
+                "Notes": "Han Xiangxun and Qianye talked about the meaning behind the name 不羡仙, the Blissful Retreat, in Qinghe main story. Qianye asked whether it means a lover's bliss (只羡鸳鸯不羡仙), but Han Xiangxun explained that it means a blissful reunion (人间团圆不羡仙)."
+            },
+            {
+                "English Term": "Jianghu",
+                "Original Chinese & Pinyin": "江湖 jiānghú",
+                "Category": "Key Concept",
+                "In-game Description": "N/A",
+                "Source Meaning": "Literally meaning rivers and lakes. It originates from the Daoist classic Zhuangzi (《庄子》), most notably as: ‘it would be better for them to forget one another in the rivers and lakes.’ (‘相濡以沫，不如相忘于江湖。’)<br> Over the centuries, jianghu gradually became a term for a sub-society including merchants, craftsmen, beggars and vagabonds, but over time it assimilated bandits, outlaws and gangs who lived 'outside the existing law'. <br>In modern Chinese culture, jianghu is commonly accepted as an alternative universe coexisting with the actual historical one in which the context of the wuxia genre was set. In the jianghu, the youxia (游侠), or wanderers, are free to act on their own initiative, including with violence, to punish evil and foes, and to reward goodness and allies. <br>More details can be found at <a href='https://en.wikipedia.org/wiki/Jianghu.' target='_blank'>https://en.wikipedia.org/wiki/Jianghu.</a>",
+                "Notes": ""
+            },
+            {
+                "English Term": "Water Lady",
+                "Original Chinese & Pinyin": "洛神 luòshén",
+                "Category": "Character Name / Title",
+                "In-game Description": "N/A",
+                "Source Meaning": "The goddess of the Luo River who was named fúfēi (宓妃). She was the daughter of fúxī (伏羲) in Chinese mythology. She became the goddess of the Luo River after drowning in it. Because of cáozhí (曹植) 's exquisite description in his《洛神赋》, Ode to the Goddess of the Luo River, the goddess of the Luo River has become a representative of noble and beautiful goddesses in Chinese literature throughout the ages. <br>More details can be found at <a href='https://baike.baidu.com/en/item/Goddess%20of%20the%20Luo%20River/15411.' target='_blank'>https://baike.baidu.com/en/item/Goddess%20of%20the%20Luo%20River/15411.</a>",
+                "Notes": "N/A"
+            },
+            {
+                "English Term": "Bodhi Sea",
+                "Original Chinese & Pinyin": "菩提苦海 pútí kǔhǎi",
+                "Category": "Location / Region",
+                "In-game Description": "N/A",
+                "Source Meaning": "kǔhǎi (苦海) literally means the sea of suffering. It originates from Buddhism and is used to describe the vast and profound troubles and sufferings of the world. In daily Chinese, it is generally used to refer to painful situations, grave sins, or inescapable hardships.",
+                "Notes": "Also referred to less frequently as the Sea of Suffering. 苦海's another official translation can also be seen in the name Soldiers of the Bitter Sea (苦海士兵)."
+            },
+            {
+                "English Term": "Little Fu",
+                "Original Chinese & Pinyin": "小福 xiǎofú",
+                "Category": "Character Name / Title",
+                "In-game Description": "N/A",
+                "Source Meaning": "In Taoist classics, Fú lù shòu (福禄寿) is a collective term for three Chinese star deities. Fu (福), lu (禄) and shou (寿) embody fortune, prosperity and longevity respectively. This three characters are commonly seen in Chinese people's blessings. <br>More details can be found at <a href='https://en.wikipedia.org/wiki/Sanxing_(deities).' target='_blank'>https://en.wikipedia.org/wiki/Sanxing_(deities).</a>",
+                "Notes": "Little Fu (小福) has two sisters, Little Lu (小禄) and Little Shou (小寿). "
+            },
+            {
+                "English Term": "The Masked Troupe",
+                "Original Chinese & Pinyin": "梨园 líyuán",
+                "Category": "Sect",
+                "In-game Description": "Masked Troupe disciples excel in music and dance abilities. Sect ultimates: Not yet revealed. \nThe Masked Troupe currently has no sect status.\nEntry method: An ethereal beauty has recently been exchanging music and dance on the water surface in front of Beast Reverie, seemingly Han Yanluo. Those wishing to join the Masked Troupe can go seek her traces.",
+                "Source Meaning": "Líyuán (梨园), or Pear Garden, was founded during the Tang Dynasty by Emperor Xuanzong (玄宗皇帝) for performances in music, dancing, and acting. It was the first known royal performing arts and musical academy in China. \n<br>Later, opera troupes were called Liyuan, and opera actors were called 'Liyuan disciples.' Sometimes, Peking Opera is also referred to as Liyuan.",
+                "Notes": "N/A"
+            }
+        ];
+        var currentIdx = -1;
+        document.getElementById("search").addEventListener("input", function () {
+            var term = this.value.toLowerCase();
+            var rows = document.querySelectorAll("#tbody tr");
+            for (var i = 0; i < rows.length; i++) {
+                var text = rows[i].textContent.toLowerCase();
+                rows[i].style.display = text.includes(term) ? "" : "none";
+            }
+        });
+        function openEnlarge(idx) {
+            return;
+
+            currentIdx = idx;
+            var t = terms[idx];
+            var img = document.getElementById("modalImg");
+            var noImg = document.getElementById("noImg");
+            if (t.imageUrl) { img.src = t.imageUrl; img.style.display = "block"; noImg.style.display = "none"; img.onerror = function () { img.style.display = "none"; noImg.style.display = "block"; }; }
+            else { img.style.display = "none"; noImg.style.display = "block"; }
+            document.getElementById("modalSource").textContent = t.source;
+            document.getElementById("modalTarget").textContent = t.target;
+            document.getElementById("modalCat").textContent = t.category || "Uncategorized";
+            document.getElementById("modal").classList.add("show");
+        }
+        function closeModal() { document.getElementById("modal").classList.remove("show"); currentIdx = -1; }
+        document.getElementById("modal").onclick = function (e) { if (e.target === this) closeModal(); };
+        document.onkeydown = function (e) {
+            if (e.key === "Escape") closeModal();
+            if (document.getElementById("modal").classList.contains("show")) {
+                if (e.key === "ArrowLeft" && currentIdx > 0) { currentIdx--; openEnlarge(currentIdx); }
+                if (e.key === "ArrowRight" && currentIdx < terms.length - 1) { currentIdx++; openEnlarge(currentIdx); }
+            }
+        };
+
+        function init() {
+            let tbody = document.querySelector("#tbody");
+            for (let i = 0; i < terms.length; i++) {
+                let obj = terms[i];
+                let htmlContent = `
+                <tr onclick="openEnlarge(${i})" data-index="${i}">
+                    <td class="source">
+                        <img src=""
+                            class="term-img" onerror="this.style.display='none'">
+                        <span>${obj["English Term"]}</span>
+                    </td>
+                    <td class="target">${obj["Original Chinese & Pinyin"]}</td>
+                    <td><span class="tag">${obj["Category"]}</span></td>
+                    <td class="target additional">${obj["In-game Description"]}</td>
+                    <td class="target additional">${obj["Source Meaning"]}</td>
+                    <td class="target additional">${obj["Notes"]}</td>
+                </tr>
+                `;
+
+                tbody.insertAdjacentHTML('beforeend', htmlContent);
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            init();
+        });
+    </script>
+</body>
+
+</html>
