@@ -1,3 +1,3 @@
 This is a searchable termbase for matching English terms in Where Winds Meet with their Chinese sources. 
-\nYou can simply type the word you want to explore, and see its corresponding Chinese, pinyin, source meaning in Chinese and so on. 
-\nCurrently the terms collected are only from Qinghe and Kaifeng.
+You can simply type the word you want to explore, and see its corresponding Chinese, pinyin, source meaning in Chinese and so on. 
+Currently the terms collected are only from Qinghe and Kaifeng.
